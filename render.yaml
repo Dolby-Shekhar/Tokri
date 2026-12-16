@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: ecommerce-fullstack
+    runtime: node
+    buildCommand: cd backend && npm install && cd ../frontend && npm install --include=dev && npm run build
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: PORT
+        value: 10000
+      # Secrets are NOT stored in this file. Set them in the Render dashboard (Environment tab).
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      # Only needed when you run the seeder from the Render Shell.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
