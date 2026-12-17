@@ -19,12 +19,12 @@ Tokri is a full stack e-commerce platform built with the **MERN** stack (MongoDB
 
 ## 🧱 Tech Stack
 
-| Layer    | Technologies |
-|----------|--------------|
-| Frontend | React 18, React Router 7, Axios, Framer Motion, Vite |
+| Layer    | Technologies                                                 |
+| -------- | ------------------------------------------------------------ |
+| Frontend | React 18, React Router 7, Axios, Framer Motion, Vite         |
 | Backend  | Node.js, Express, Mongoose, JWT, bcryptjs, express-validator |
-| Database | MongoDB |
-| Tooling  | Concurrently, Nodemon, Node.js built-in test runner |
+| Database | MongoDB                                                      |
+| Tooling  | Concurrently, Nodemon, Node.js built-in test runner          |
 
 ## 📁 Project Structure
 
@@ -61,7 +61,7 @@ tokri/
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/<your-username>/tokri.git
+   git clone https://github.com/Dolby-Shekhar/Tokri.git
    cd tokri
    ```
 
@@ -120,14 +120,14 @@ npm start
 
 All routes are prefixed with `/api`.
 
-| Area | Endpoints |
-|------|-----------|
-| Auth | Register, login, password reset |
-| Products | CRUD, reviews, categories |
-| Cart | Add / update / remove items |
-| Wishlist | Add / remove items |
-| Orders | Create orders, list user orders |
-| AI | `GET /api/ai/recommendations`, `POST /api/ai/search`, `POST /api/ai/chatbot`, `POST /api/ai/sentiment`, `GET /api/ai/trending` |
+| Area     | Endpoints                                                                                                                      |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Auth     | Register, login, password reset                                                                                                |
+| Products | CRUD, reviews, categories                                                                                                      |
+| Cart     | Add / update / remove items                                                                                                    |
+| Wishlist | Add / remove items                                                                                                             |
+| Orders   | Create orders, list user orders                                                                                                |
+| AI       | `GET /api/ai/recommendations`, `POST /api/ai/search`, `POST /api/ai/chatbot`, `POST /api/ai/sentiment`, `GET /api/ai/trending` |
 
 ## 🧪 Testing
 
