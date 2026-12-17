@@ -10,6 +10,30 @@
   transition: background 0.4s ease, box-shadow 0.4s ease;
 }
 
+/* reading / scroll progress bar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #c4b5fd, #e9d5ff, #fda4af);
+  box-shadow: 0 0 12px rgba(196,181,253,0.8);
+  z-index: 1001;
+  border-radius: 0 3px 3px 0;
+}
+
+.logo-dot {
+  color: #fda4af;
+  animation: dotBlink 2.2s ease-in-out infinite;
+}
+@keyframes dotBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
 .navbar.scrolled {
   background: rgba(30,11,69, 0.95);
   box-shadow: 0 6px 24px rgba(30,11,69, 0.5);
@@ -104,6 +128,22 @@
   font-size: 14px;
   transition: background 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+/* animated underline on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #c4b5fd, #e9d5ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); }
 
 .nav-link:hover {
   background: rgba(255,255,255,0.12);

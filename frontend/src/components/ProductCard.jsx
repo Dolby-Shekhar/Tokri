@@ -10,6 +10,7 @@ const ProductCard = ({ product }) => {
   const navigate = useNavigate();
   const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const [glare, setGlare] = useState({ x: 50, y: 50, on: false });
   const [justWishlisted, setJustWishlisted] = useState(false);
   const inWishlist = isInWishlist(product._id);
   const discount = product.discount || (product.originalPrice > product.price
@@ -35,10 +36,12 @@ const ProductCard = ({ product }) => {
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({ rx: -py * 10, ry: px * 12 });
+    setGlare({ x: (px + 0.5) * 100, y: (py + 0.5) * 100, on: true });
   };
 
   const handleMouseLeave = () => {
     setTilt({ rx: 0, ry: 0 });
+    setGlare((g) => ({ ...g, on: false }));
   };
 
   return (
@@ -48,9 +51,17 @@ const ProductCard = ({ product }) => {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${tilt.rx || tilt.ry ? -8 : 0}px)`
+        transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateY(${tilt.rx || tilt.ry ? -10 : 0}px) scale(${tilt.rx || tilt.ry ? 1.02 : 1})`
       }}
     >
+      <div
+        className="card-glare"
+        style={{
+          background: glare.on
+            ? `radial-gradient(420px circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.35), transparent 65%)`
+            : 'none'
+        }}
+      />
       <Link to={`/product/${product._id}`}>
         <div className="product-image">
           <img

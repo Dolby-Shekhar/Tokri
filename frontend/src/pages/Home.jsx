@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useSearchParams } from 'react-router-dom';
 import HeroRing from '../components/HeroRing';
@@ -89,6 +89,8 @@ const Home = () => {
   }, [userId]);
 
   const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll();
+  const pageProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
   const { scrollY } = useScroll();
   const heroY = useTransform(scrollY, [0, 600], [0, 180]);
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
@@ -99,8 +101,32 @@ const Home = () => {
     setPriceRange(priceInput);
   };
 
+  const categoryIcons = {
+    electronics: 'fa-mobile-screen',
+    fashion: 'fa-shirt',
+    kitchen: 'fa-utensils',
+    books: 'fa-book-open',
+    sports: 'fa-basketball',
+    beauty: 'fa-spa',
+    toys: 'fa-gamepad',
+  };
+  const catIcon = (name = '') => {
+    const key = Object.keys(categoryIcons).find((k) => name.toLowerCase().includes(k));
+    return categoryIcons[key] || 'fa-basket-shopping';
+  };
+  const catGrads = [
+    'linear-gradient(135deg, #6d28d9, #8b5cf6)',
+    'linear-gradient(135deg, #c026d3, #f472b6)',
+    'linear-gradient(135deg, #f59e0b, #f97316)',
+    'linear-gradient(135deg, #0ea5e9, #6366f1)',
+    'linear-gradient(135deg, #10b981, #34d399)',
+    'linear-gradient(135deg, #ef4444, #f97316)',
+    'linear-gradient(135deg, #6366f1, #a855f7)',
+  ];
+
   return (
     <div className="home">
+      <motion.div className="page-progress" style={{ scaleX: pageProgress }} />
       {/* Hero Banner */}
       {!keyword && (
         <div className="hero-banner" ref={heroRef}>
@@ -144,6 +170,38 @@ const Home = () => {
           <div className="hero-float hero-float-1"><i className="fas fa-shopping-bag"></i></div>
           <div className="hero-float hero-float-2"><i className="fas fa-headphones"></i></div>
           <div className="hero-float hero-float-3"><i className="fas fa-mobile-alt"></i></div>
+        </div>
+      )}
+
+      {/* Category showcase tiles */}
+      {categories.length > 0 && !keyword && (
+        <div className="section categories-showcase">
+          <div className="container">
+            <div className="section-header">
+              <h2><i className="fas fa-compass"></i> Shop by Category</h2>
+              <p>Tap a tile to explore</p>
+            </div>
+            <div className="category-tiles">
+              {categories.slice(0, 7).map((c, i) => (
+                <motion.button
+                  key={c._id}
+                  type="button"
+                  className="category-tile"
+                  style={{ background: catGrads[i % catGrads.length] }}
+                  onClick={() => { setCategory(c._id); setPage(1); document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' }); }}
+                  whileHover={{ y: -8, scale: 1.04, rotateX: 6, rotateY: -6 }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 18, delay: i * 0.05 }}
+                >
+                  <i className={`fas ${catIcon(c.name)}`}></i>
+                  <span>{c.name}</span>
+                </motion.button>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 

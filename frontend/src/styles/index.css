@@ -101,6 +101,8 @@ button {
   gap: 8px;
   overflow: hidden;
 }
+.btn i { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.btn:hover i { transform: translateX(3px) scale(1.08); }
 .btn::after {
   content: "";
   position: absolute;

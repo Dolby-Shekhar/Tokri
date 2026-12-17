@@ -29,7 +29,7 @@ Tokri is a full stack e-commerce platform built with the **MERN** stack (MongoDB
 ## 📁 Project Structure
 
 ```
-tokri/
+Tokri/
 ├── backend/
 │   ├── config/          # Database connection
 │   ├── controllers/     # Route handlers (auth, products, cart, orders, AI...)
@@ -37,6 +37,8 @@ tokri/
 │   ├── models/          # Mongoose schemas (User, Product, Order, Cart...)
 │   ├── routes/          # API route definitions
 │   ├── data/            # Database seeder
+│   ├── scripts/         # Maintenance scripts (fix-images.js)
+│   ├── test/            # API tests
 │   └── server.js        # Express app entry point
 ├── frontend/
 │   ├── src/
@@ -62,7 +64,7 @@ tokri/
 
    ```bash
    git clone https://github.com/Dolby-Shekhar/Tokri.git
-   cd tokri
+   cd Tokri
    ```
 
 2. Install dependencies for all packages:
@@ -71,7 +73,7 @@ tokri/
    npm run install-all
    ```
 
-3. Create your environment file. Copy `.env.example` into `backend/.env` and fill in the values:
+3. Create your environment file. Copy `.env.example` to `backend/.env` and fill in the values (never commit this file):
 
    ```env
    NODE_ENV=development
@@ -94,6 +96,14 @@ Populate products, categories, and an admin account:
 
 ```bash
 npm run seed
+```
+
+### Maintenance
+
+Check every product/category image URL and replace dead ones (add `--dry` via `cd backend && node scripts/fix-images.js --dry` to preview only):
+
+```bash
+npm run fix-images
 ```
 
 ### Run in Development

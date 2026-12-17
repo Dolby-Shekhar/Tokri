@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -31,12 +32,25 @@ const Navbar = () => {
     }
   };
 
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <motion.div className="scroll-progress" style={{ scaleX: progress / 100 }} />
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
           <i className="fas fa-shopping-bag"></i>
-          Tokri
+          Tokri<span className="logo-dot">.</span>
         </Link>
 
         <form className="navbar-search" onSubmit={handleSearch}>

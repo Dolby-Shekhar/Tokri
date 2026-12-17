@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ecommerce-fullstack
+    name: tokri
     runtime: node
     buildCommand: cd backend && npm install && cd ../frontend && npm install --include=dev && npm run build
     startCommand: cd backend && npm start

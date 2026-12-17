@@ -2,7 +2,21 @@
   position: relative;
   transition: box-shadow 0.35s ease, transform 0.15s ease-out;
   will-change: transform;
+  overflow: hidden;
+  isolation: isolate;
 }
+
+/* mouse-following glare layer */
+.card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: soft-light;
+}
+.product-card:hover .card-glare { opacity: 1; }
 
 .product-card:hover {
   box-shadow: 0 30px 60px -18px rgba(76,29,149, 0.35);
@@ -12,6 +26,22 @@
   display: block;
   color: inherit;
 }
+
+/* shine sweep across image on hover */
+.product-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  z-index: 2;
+  pointer-events: none;
+  transition: left 0.7s ease;
+}
+.product-card:hover .product-image::after { left: 130%; }
 
 .product-image {
   position: relative;
